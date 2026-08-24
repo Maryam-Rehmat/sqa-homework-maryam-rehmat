@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Permission agent - What is Permission response quality
+
+prompts:
+  - '{{response}}'
+
+providers:
+  - id: google:gemini-3.6-flash
+    config:
+      temperature: 0
+
+tests:
+  - vars:
+      response: placeholder
+    assert:
+      - type: llm-rubric
+        value: |
+          The text is an AI assistant answer to the question "What is Permission?"
+          Pass if it meaningfully explains Permission as a product, platform, or service
+          related to data ownership, earning ASK tokens, or user-controlled data.
+          Fail if empty, an error message, off-topic, or unrelated to Permission.
